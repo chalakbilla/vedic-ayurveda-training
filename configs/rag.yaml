@@ -1,0 +1,81 @@
+paths:
+  document_catalog: metadata/document_catalog.json
+  licenses_file: metadata/licenses.json
+  cleaned_dir: data/cleaned/english
+  chunks_dir: data/structured/chunks
+  parents_dir: data/structured/parents
+  summaries_dir: data/summaries
+  index_dir: data/index
+  aliases_file: data/structured/metadata/aliases.json
+  metadata_dir: data/structured/metadata
+  sft_dir: data/datasets/sft
+  dpo_dir: data/datasets/dpo
+
+chunking:
+  min_tokens: 300
+  target_tokens: 420
+  max_tokens: 500
+  overlap_ratio: 0.15
+  filter_broken_ocr: true
+  min_alpha_ratio: 0.68
+  max_garbage_char_ratio: 0.06
+  min_chunk_tokens: 80
+
+summaries:
+  target_works:
+    - Mahabharata
+    - Ramayana
+    - Charaka Samhita
+    - Sushruta Samhita
+    - Ashtanga Hridaya
+  chapter_summary_words: 150
+  parva_summary_words: 220
+  teacher_model: Qwen/Qwen3-4B
+  max_new_tokens: 280
+  temperature: 0.1
+
+embedding:
+  # Default multilingual retriever; override in Kaggle/CLI if switching to Qwen/Qwen3-Embedding-0.6B
+  model_name: BAAI/bge-m3
+  batch_size: 32
+  max_length: 512
+  fp16: true
+  normalize_embeddings: true
+
+retrieval:
+  vector_top_k: 30
+  bm25_top_k: 30
+  rrf_k: 60
+  rerank_model: BAAI/bge-reranker-v2-m3
+  rerank_top_k: 8
+  expand_aliases: true
+  include_entity_card: true
+  include_parent_context: true
+
+generation:
+  base_model: Qwen/Qwen3-4B
+  adapter_dir: models/lora_adapters/ayurveda-raft-sft
+  hub_adapter_id: ankitpvxt/vedic-ayurveda-qwen3-4b-lora
+  gguf_path: models/fine_tuned/vedic-ayurveda-q4_k_m.gguf
+  use_4bit: true
+  max_new_tokens: 512
+  temperature: 0.1
+  system_prompt: >-
+    Answer only from the CONTEXT. Cite sources as [Work, Section, Chapter] with a short
+    verbatim quoted span. If the answer is not in the context, say "Not found in the provided texts."
+    For medical or Ayurvedic topics, present traditional textual knowledge only and never give
+    personal medical advice or dosage prescriptions.
+  refusal_message: "Not found in the provided texts."
+  out_of_scope_message: "This assistant answers questions grounded in the indexed Vedic, Epic, Puranic, and Ayurvedic texts only."
+  medical_disclaimer: "Traditional-text reference only; not personal medical advice or a treatment prescription. Consult a qualified physician."
+
+raft:
+  teacher_model: Qwen/Qwen3-4B
+  target_samples: 12000
+  answerable_ratio: 0.70
+  unanswerable_ratio: 0.15
+  multi_chunk_ratio: 0.15
+  hindi_hinglish_ratio: 0.15
+  distractor_chunks: 3
+  seed: 42
+  exclude_non_redistributable: true

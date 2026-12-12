@@ -1,0 +1,12 @@
+{
+  "vector_backend": "faiss",
+  "bm25_backend": "SimpleBM25",
+  "num_records": 4680,
+  "num_parents": 247,
+  "level_counts": {
+    "chunk": 4639,
+    "chapter": 7,
+    "parva": 6,
+    "entity": 28
+  }
+}

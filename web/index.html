@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1020" />
+  <meta name="description" content="Vedic Ayurveda AI: ask grounded questions about the Vedas, Ayurveda, Itihasa and Puranas." />
+  <title>Vedic Ayurveda AI Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <!-- Shared icons -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d98a"/><stop offset="1" stop-color="#c8923a"/></linearGradient>
+      <symbol id="i-lotus" viewBox="0 0 48 48">
+        <path fill="url(#gold)" d="M24 5c6 8 6 20 0 29-6-9-6-21 0-29Z"/>
+        <path fill="url(#gold)" opacity=".9" d="M24 34C14 32 8 24 7 14c9 2 15 10 17 20ZM24 34c10-2 16-10 17-20-9 2-15 10-17 20Z"/>
+        <path fill="url(#gold)" opacity=".75" d="M24 37C12 39 4 33 2 24c8 0 16 4 22 13ZM24 37c12 2 20-4 22-13-8 0-16 4-22 13Z"/>
+      </symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 20.5l1.6-5A8.5 8.5 0 1 1 21 11.5Z"/></symbol>
+      <symbol id="i-library" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 4h16v16H4zM4 9.5h16M9.5 9.5V20"/></symbol>
+      <symbol id="i-topics" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 7.5 12 3l8 4.5-8 4.5zM4 12l8 4.5 8-4.5M4 16.5 12 21l8-4.5"/></symbol>
+      <symbol id="i-saved" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></symbol>
+      <symbol id="i-history" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5M3.5 4v4.5H8M12 7.5V12l3 2"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm7.4-2.5.1-1-.1-1 1.9-1.5-1.9-3.3-2.3.9a7 7 0 0 0-1.7-1L15 3.5h-3.8l-.4 2.6a7 7 0 0 0-1.7 1l-2.3-.9L4.9 9.5 6.8 11l-.1 1 .1 1-1.9 1.5 1.9 3.3 2.3-.9a7 7 0 0 0 1.7 1l.4 2.6H15l.4-2.6a7 7 0 0 0 1.7-1l2.3.9 1.9-3.3-1.9-1.5Z"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5Z M12 6v13.5"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5Z"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v11H9zM5 15V4h10"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7 11v9H4v-9h3Zm0 0 4-8c1.7 0 2.7 1.3 2.3 3L13 9h5.5a1.8 1.8 0 0 1 1.8 2.2l-1.5 7A1.8 1.8 0 0 1 17 19.5H7"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M17 13V4h3v9h-3Zm0 0-4 8c-1.7 0-2.7-1.3-2.3-3L11 15H5.5a1.8 1.8 0 0 1-1.8-2.2l1.5-7A1.8 1.8 0 0 1 7 4.5h10"/></symbol>
+      <symbol id="i-bookmark" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 3.5h12V21l-6-4.5L6 21Z"/></symbol>
+      <symbol id="i-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c.6 4.6 2.4 8.4 8 10-5.6 1.6-7.4 5.4-8 10-.6-4.6-2.4-8.4-8-10 5.6-1.6 7.4-5.4 8-10Z"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="app" id="app">
+    <div class="scrim" id="scrim" hidden></div>
+
+    <!-- ============ Sidebar ============ -->
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="/" aria-label="Vedic Ayurveda AI home">
+        <svg class="lotus" aria-hidden="true"><use href="#i-lotus"/></svg>
+        <span>
+          <strong>Vedic Ayurveda AI</strong>
+          <small>Vedas • Ayurveda • Itihasa • Puranas</small>
+        </span>
+      </a>
+
+      <nav class="nav" id="nav">
+        <button class="nav-item active" data-view="chat"><svg aria-hidden="true"><use href="#i-chat"/></svg><span>Chat</span></button>
+        <button class="nav-item" data-view="library"><svg aria-hidden="true"><use href="#i-library"/></svg><span>Knowledge Library</span></button>
+        <button class="nav-item" data-view="topics"><svg aria-hidden="true"><use href="#i-topics"/></svg><span>Guided Topics</span></button>
+        <button class="nav-item" data-view="saved"><svg aria-hidden="true"><use href="#i-saved"/></svg><span>Saved Chats</span></button>
+        <button class="nav-item" data-view="history"><svg aria-hidden="true"><use href="#i-history"/></svg><span>History</span></button>
+      </nav>
+
+      <div class="explore">
+        <h2>Explore</h2>
+        <div class="tiles" id="tiles"></div>
+      </div>
+
+      <div class="user-card">
+        <span class="avatar" aria-hidden="true">A</span>
+        <span class="who"><strong id="userName">Ankit Raj</strong><small>Free Plan</small></span>
+        <button class="icon-btn" id="btnSettings" aria-label="Clear saved chats on this device" title="Clear chats on this device"><svg aria-hidden="true"><use href="#i-gear"/></svg></button>
+      </div>
+    </aside>
+
+    <!-- ============ Stage ============ -->
+    <div class="stage">
+      <header class="hero">
+        <button class="icon-btn menu-btn" id="btnMenu" aria-label="Open menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+
+        <div class="hero-status">
+          <div class="pill" id="modelPill" title="Model status">
+            <span class="dot" id="modelDot"></span><span>Qwen3-4B (LoRA + RAG)</span>
+          </div>
+          <div class="pill instance" id="instancePill">
+            <span class="dot" id="instDot"></span>
+            <span id="instLabel">Checking instance…</span>
+            <button class="switch" id="instSwitch" role="switch" aria-checked="false" aria-label="Instance power" disabled><span class="knob"></span></button>
+          </div>
+        </div>
+
+        <div class="hero-title">
+          <svg class="hero-lotus" aria-hidden="true"><use href="#i-lotus"/></svg>
+          <h1><span class="gold">Vedic Ayurveda AI</span> Assistant</h1>
+          <p>Your AI companion for Vedic knowledge, Ayurveda, and Indian wisdom</p>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- ===== Chat view ===== -->
+        <section class="view chat-view" id="view-chat">
+          <div class="chat-toolbar">
+            <button class="ghost-btn" id="btnNew"><svg aria-hidden="true"><use href="#i-plus"/></svg>New chat</button>
+            <button class="ghost-btn" id="btnSave" aria-pressed="false"><svg aria-hidden="true"><use href="#i-bookmark"/></svg><span>Save chat</span></button>
+          </div>
+
+          <div class="scroll" id="scroll" aria-live="polite">
+            <div class="welcome" id="welcome">
+              <svg class="welcome-lotus" aria-hidden="true"><use href="#i-lotus"/></svg>
+              <h2>Namaste</h2>
+              <p>Ask about the Vedas, Ayurveda, the Ramayana and Mahabharata, the Puranas, or Hinglish mantras. Answers are grounded in the indexed texts.</p>
+              <div class="chips" id="welcomeChips"></div>
+            </div>
+            <div class="messages" id="messages"></div>
+          </div>
+
+          <form class="composer" id="form" autocomplete="off">
+            <button type="button" class="icon-btn rag-btn" id="btnRag" aria-pressed="true" title="Retrieval (RAG) is on"><svg aria-hidden="true"><use href="#i-book"/></svg><span>RAG</span></button>
+            <label class="sr-only" for="question">Ask a question</label>
+            <textarea id="question" rows="1" maxlength="2000" placeholder="Ask a question about Vedas, Ayurveda, Itihasa, Puranas…"></textarea>
+            <button type="submit" class="send" id="btnSend" aria-label="Send"><svg aria-hidden="true"><use href="#i-send"/></svg></button>
+          </form>
+          <p class="foot">Powered by Qwen3-4B (LoRA + RAG) on AWS · Traditional-text reference only, not medical advice</p>
+        </section>
+
+        <!-- ===== Other views ===== -->
+        <section class="view page-view" id="view-library" hidden></section>
+        <section class="view page-view" id="view-topics" hidden></section>
+        <section class="view page-view" id="view-saved" hidden></section>
+        <section class="view page-view" id="view-history" hidden></section>
+
+        <!-- ===== Right panel ===== -->
+        <aside class="right" id="right" aria-label="Sources and related questions">
+          <div class="card" id="sourcesCard">
+            <div class="card-head">
+              <span class="card-ico"><svg aria-hidden="true"><use href="#i-book"/></svg></span>
+              <div><h3>Sources (RAG)</h3><p id="sourcesSub">Sources appear here with each answer</p></div>
+            </div>
+            <div class="sources" id="sources"></div>
+          </div>
+          <div class="card" id="relatedCard">
+            <div class="card-head slim"><span class="spark"><svg aria-hidden="true"><use href="#i-spark"/></svg></span><h3>Related Questions</h3></div>
+            <ul class="related" id="related"></ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ Password dialog ============ -->
+  <dialog id="pwDialog" aria-labelledby="pwTitle">
+    <form method="dialog" id="pwForm" autocomplete="off">
+      <h3 id="pwTitle">Turn instance on</h3>
+      <p id="pwText">Enter the password to continue.</p>
+      <label class="sr-only" for="pwInput">Password</label>
+      <input id="pwInput" type="password" inputmode="numeric" autocomplete="off" placeholder="Password" required />
+      <p class="err" id="pwErr" role="alert" hidden></p>
+      <div class="actions">
+        <button type="button" class="btn" id="pwCancel">Cancel</button>
+        <button type="submit" class="btn primary" id="pwOk">Confirm</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

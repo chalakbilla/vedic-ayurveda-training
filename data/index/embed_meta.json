@@ -1,0 +1,6 @@
+{
+  "backend": "hash",
+  "model_name": "hash-384",
+  "num_records": 4680,
+  "dim": 384
+}

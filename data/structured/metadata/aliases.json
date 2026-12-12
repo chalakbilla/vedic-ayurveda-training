@@ -1,0 +1,115 @@
+{
+  "Arjuna": [
+    "Arjuna", "Partha", "Dhananjaya", "Savyasachi", "Phalguna",
+    "Kiritin", "Jishnu", "Gudakesha", "Kaunteya", "Bibhatsu", "Vijaya", "Shvetavahana"
+  ],
+  "Krishna": [
+    "Krishna", "Vasudeva", "Govinda", "Madhava", "Keshava",
+    "Janardana", "Hrishikesha", "Achyuta", "Murari", "Damodara", "Shauri", "Narayana"
+  ],
+  "Karna": [
+    "Karna", "Radheya", "Vasushena", "Angaraja", "Vaikartana", "Sutasuta"
+  ],
+  "Bhishma": [
+    "Bhishma", "Devavrata", "Gangeya", "Shantanava"
+  ],
+  "Drona": [
+    "Drona", "Dronacharya", "Bharadwaja"
+  ],
+  "Yudhishthira": [
+    "Yudhishthira", "Dharmaputra", "Dharmaraja", "Ajatashatru"
+  ],
+  "Bhima": [
+    "Bhima", "Bhimasena", "Vrikodara"
+  ],
+  "Draupadi": [
+    "Draupadi", "Panchali", "Yajnaseni"
+  ],
+  "Abhimanyu": [
+    "Abhimanyu", "Saubhadra"
+  ],
+  "Duryodhana": [
+    "Duryodhana", "Suyodhana"
+  ],
+  "Rama": [
+    "Rama", "Raghava", "Dasharathi", "Ramachandra", "Raghupati"
+  ],
+  "Sita": [
+    "Sita", "Janaki", "Maithili", "Vaidehi"
+  ],
+  "Hanuman": [
+    "Hanuman", "Maruti", "Anjaneya", "Pavanaputra", "Vayuputra"
+  ],
+  "Ravana": [
+    "Ravana", "Dashagriva", "Dashanana", "Lankeshwara"
+  ],
+  "Shiva": [
+    "Shiva", "Siva", "Mahadeva", "Rudra", "Shankara", "Tryambaka", "Maheshvara", "Nilakantha"
+  ],
+  "Vishnu": [
+    "Vishnu", "Visnu", "Narayana", "Hari"
+  ],
+  "Brahma": [
+    "Brahma", "Pitamaha", "Prajapati"
+  ],
+  "Indra": [
+    "Indra", "Shakra", "Sakra", "Vasava", "Purandara", "Maghavan"
+  ],
+  "Dhanvantari": [
+    "Dhanvantari", "Dhanwantari"
+  ],
+  "Gayatri": [
+    "Gayatri", "Savitri", "Bhur Bhuvah Svah"
+  ],
+  "Vata": [
+    "Vata", "Vayu", "Prana", "Udana", "Samana", "Apana", "Vyana"
+  ],
+  "Pitta": [
+    "Pitta", "Pachaka", "Ranjaka", "Sadhaka", "Alochaka", "Bhrajaka"
+  ],
+  "Kapha": [
+    "Kapha", "Shleshma", "Slesma", "Kledaka", "Avalambaka", "Bodhaka", "Tarpaka", "Shleshaka"
+  ],
+  "Agni": [
+    "Agni", "Jatharagni", "Kayagni", "Digestive fire", "Mandagni", "Tikshnagni"
+  ],
+  "Ama": [
+    "Ama", "Aama", "Sama"
+  ],
+  "Ojas": [
+    "Ojas", "Oja"
+  ],
+  "Prakriti": [
+    "Prakriti", "Prakrti", "Deha Prakriti"
+  ],
+  "Rasayana": [
+    "Rasayana", "Rejuvenation"
+  ],
+  "Panchakarma": [
+    "Panchakarma", "Vamana", "Virechana", "Basti", "Vasti", "Nasya", "Raktamokshana"
+  ],
+  "Ashwagandha": [
+    "Ashwagandha", "Asvagandha", "Withania somnifera"
+  ],
+  "Brahmi": [
+    "Brahmi", "Bacopa monnieri"
+  ],
+  "Triphala": [
+    "Triphala", "Haritaki", "Bibhitaki", "Amalaki", "Amala"
+  ],
+  "Tulsi": [
+    "Tulsi", "Tulasi", "Ocimum sanctum"
+  ],
+  "Guduchi": [
+    "Guduchi", "Giloy", "Amrita", "Tinospora cordifolia"
+  ],
+  "Haridra": [
+    "Haridra", "Turmeric", "Curcuma longa"
+  ],
+  "Guggulu": [
+    "Guggulu", "Guggul", "Commiphora mukul"
+  ],
+  "Shilajit": [
+    "Shilajit", "Silajatu", "Shilajatu"
+  ]
+}
