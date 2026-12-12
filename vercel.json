@@ -6,7 +6,7 @@
   "functions": {
     "api/chat.py": {
       "maxDuration": 300,
-      "excludeFiles": "{library/**,models/**,notebooks/**,training/**,ingestion/**,kaggle/**,evaluation/**,tests/**,docs/**,deployment/**,frontend/**,metadata/**,web/**,data/raw/**,data/cleaned/**,data/datasets/**,data/summaries/**,data/structured/chunks/**,data/structured/parents/**,data/index/faiss.index,**/*.pdf,**/*.gguf,**/*.safetensors}"
+      "excludeFiles": "{library/**,models/**,notebooks/**,training/**,ingestion/**,kaggle/**,data/raw/**,data/cleaned/**,data/datasets/**,data/summaries/**,data/structured/chunks/**,data/structured/parents/**,data/index/faiss.index,**/*.{pdf,gguf,safetensors}}"
     },
     "api/instance.py": {
       "maxDuration": 30,
