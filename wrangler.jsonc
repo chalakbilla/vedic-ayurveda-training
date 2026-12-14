@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "vedic-and-ayurveda",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2025-05-01",
+  "assets": {
+    "directory": "./web",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "BACKEND_ORIGIN": "https://vedic-and-ayurveda.vercel.app"
+  }
+}
